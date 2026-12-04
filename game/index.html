@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHRINKWORD — the thief steals a letter after every word you make</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title / how to play -->
+  <section id="screen-title">
+    <h1>SHRINKWORD</h1>
+    <p class="tagline">A thief is stealing your word — one letter at a time.</p>
+    <div class="panel">
+      <h2>How to play</h2>
+      <p class="twist">You start with 7 letters. After every word you make, the thief steals one — and you must rearrange what is left into a brand-new word.</p>
+      <div class="chain-demo" aria-label="Example chain: PLANETS, PLANTS, PLANS, PLAN, PAN">
+        <span class="demo-word">PLANETS</span><span class="arrow">→</span>
+        <span class="demo-word">PLANTS</span><span class="arrow">→</span>
+        <span class="demo-word">PLANS</span><span class="arrow">→</span>
+        <span class="demo-word">PLAN</span><span class="arrow">→</span>
+        <span class="demo-word">PAN</span>
+      </div>
+      <ol>
+        <li><strong>Use ALL the letters.</strong> Rearrange every tile into one real word and press Enter. Any real word counts — not just the one the thief expects.</li>
+        <li><strong>The thief steals a letter.</strong> After each word, one letter vanishes. Rearrange what is left — 7 → 6 → 5 → 4 → 3 letters.</li>
+        <li><strong>Finish the chain to win.</strong> Make a word out of the last 3 letters and the thief leaves empty-handed. Score: 10 points per letter, plus 1 per second left on the clock, plus 200 for the full chain.</li>
+        <li><strong>Three strikes and he wins.</strong> A word that is not in the list, or a stage that runs out of its 45 seconds, costs a strike — and a slow stage still loses a letter.</li>
+        <li><strong>Stuck?</strong> Hint reveals the first letters of a word that works (−25 points a letter). Shuffle is free.</li>
+      </ol>
+      <p class="controls-line">Controls: click the tiles or type the letters · Enter submits · Backspace takes a letter back · Esc clears · S shuffles · H hints</p>
+    </div>
+    <p class="best-line" id="best-title"></p>
+    <button id="start-button" class="big-button" type="button">Start a round</button>
+  </section>
+
+  <!-- Play -->
+  <section id="screen-play" class="hidden">
+    <div class="topbar">
+      <span class="score" id="score">Score 0</span>
+      <span class="best" id="best-play"></span>
+      <span class="strikes" id="strikes" aria-label="strikes left"></span>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+    <p class="found-line" id="timer-label"></p>
+    <div class="chain-track" id="chain-track"></div>
+    <p class="found-line" id="found-line"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="guess-line" id="guess-line" aria-live="polite"></div>
+    <p class="feedback info" id="feedback"></p>
+    <p class="hint-line" id="hint-line"></p>
+    <div class="thief-banner hidden" id="thief-banner">
+      <span id="thief-text"></span><span class="stolen-letter" id="thief-letter"></span>
+      <button id="thief-button" class="ghost" type="button">Keep playing</button>
+    </div>
+    <div>
+      <button id="submit-button" type="button">Submit (Enter)</button>
+      <button id="clear-button" class="ghost" type="button">Clear (Esc)</button>
+      <button id="shuffle-button" class="ghost" type="button">Shuffle (S)</button>
+      <button id="hint-button" class="ghost" type="button">Hint −25 (H)</button>
+    </div>
+  </section>
+
+  <!-- Game over -->
+  <section id="screen-over" class="hidden">
+    <h1 class="result-title" id="result-title"></h1>
+    <p class="tagline" id="result-blurb"></p>
+    <p class="final-score" id="final-score"></p>
+    <p id="new-best" class="hidden">★ New best score! ★</p>
+    <div class="panel">
+      <h2>Your words</h2>
+      <p class="words-found" id="words-found"></p>
+    </div>
+    <button id="again-button" class="big-button" type="button">Play again (Enter)</button>
+  </section>
+
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
